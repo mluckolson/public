@@ -15,8 +15,11 @@ Version 1.1
 - You need the device's IP address. Give the device a fixed address (a DHCP
   reservation in your router) so it doesn't change.
 - This driver depends on the ESPHome API library by Jonathan Bradshaw. Hubitat
-  Package Manager (HPM) installs it with this package. That project is
-  [no longer actively maintained](https://github.com/bradsjm/hubitat-public).
+  Package Manager (HPM) installs it with this package.
+  [The author's repository](https://github.com/bradsjm/hubitat-public) is marked
+  as legacy and no longer actively maintained, but the author says contributions
+  are still reviewed and accepted, and the library was updated as recently as
+  August 2026.
 - **Already have the library?** You don't need to remove it. HPM installs the
   library bundle again, from the author's current download, which should replace
   your copy. If you have edited your copy, back it up first. Other drivers that
@@ -102,9 +105,6 @@ PIR Motion Timeout with a new value, and installing by hand using the steps abov
 
 ## Known issues
 
-- On the two units tested, the built-in temperature and humidity were far from a
-  reference thermostat (temperature about 31 °F and 47 °F too high). Home
-  Assistant showed the same values, so the readings come from the device.
 - The log occasionally shows an ESPHome message-decoding error. In one case the
   timeout settings were then sent a second time, with the same values.
 - The log may show `received unhandled message type` warnings. Motion reporting
@@ -120,6 +120,9 @@ in HPM, install **ESPHome Native API Library**, or add the bundle linked above.
 ## Credits and license
 
 Built on Jonathan Bradshaw's ESPHome library; the driver's structure is derived
-from Bradshaw's EverythingPresenceOne driver. MIT License — see
+from Bradshaw's
+[Everything Presence One driver](https://github.com/bradsjm/hubitat-public/blob/main/ESPHome/ESPHome-EverythingPresenceOne.groovy).
+Thank you to Jonathan Bradshaw, and to the contributors who have kept the library
+updated. MIT License — see
 [LICENSE](../../LICENSE). This is a community driver, not affiliated with
 Everything Smart Technology or Hubitat.
