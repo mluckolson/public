@@ -1,0 +1,18 @@
+{
+  "author": "mluckolson",
+  "gitHubUrl": "https://github.com/mluckolson/public",
+  "packages": [
+    {
+      "id": "2ad6d13c-deb4-46fe-bb18-736acfd0fdd7",
+      "name": "Everything Presence Pro (ESPHome)",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresencePro/packageManifest.json",
+      "description": "Connects an Everything Presence Pro directly to Hubitat, without Home Assistant: motion/occupancy, PIR, mmWave, zones, target counts, temperature, humidity, light level and relay. Requires a device without ESPHome API encryption.",
+      "tags": [
+        "Presence & Location",
+        "Motion Control",
+        "LAN"
+      ]
+    }
+  ]
+}

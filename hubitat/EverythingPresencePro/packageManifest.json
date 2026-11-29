@@ -1,0 +1,29 @@
+{
+  "packageName": "Everything Presence Pro (ESPHome)",
+  "author": "mluckolson",
+  "version": "1.1",
+  "minimumHEVersion": "2.1.9",
+  "dateReleased": "2026-11-28",
+  "licenseFile": "https://raw.githubusercontent.com/mluckolson/public/main/LICENSE",
+  "documentationLink": "https://github.com/mluckolson/public/blob/main/hubitat/EverythingPresencePro/README.md",
+  "releaseNotes": "1.1 - First public release. Connects an Everything Presence Pro to Hubitat over the ESPHome native API, without Home Assistant. Installs the ESPHome API library by Jonathan Bradshaw. ESPHome API encryption is not supported.",
+  "bundles": [
+    {
+      "id": "948fa4dc-8209-442b-b590-749f0ae899a0",
+      "name": "espHomeApiHelperLibrary",
+      "namespace": "esphome",
+      "location": "https://raw.githubusercontent.com/bradsjm/hubitat-public/main/ESPHome/ESPHome-API-Library-Bundle.zip",
+      "required": true
+    }
+  ],
+  "drivers": [
+    {
+      "id": "9d6c83b9-b3e0-4d08-ad83-5e4b51a5ce69",
+      "name": "ESPHome Everything Presence Pro",
+      "namespace": "mluckolson",
+      "location": "https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresencePro/ESPHome-EverythingPresencePro.groovy",
+      "required": true,
+      "version": "1.1"
+    }
+  ]
+}
