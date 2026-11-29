@@ -92,9 +92,13 @@ Tested by the author on two Everything Presence Pro units with firmware 1.3.0
 - changing the Occupancy Timeout
 - changing an existing device to this driver, then clicking **Initialize**
 
+Installing with HPM's **From a URL** option was tested on a development hub, both
+with the ESPHome library already present and without it. No sensor was connected
+to that hub.
+
 Zone reporting was checked with an earlier build. **Not tested:** CO2 readings,
 the relay, `restart`, `setNumber`/`setSwitch`/`setSelect` as typed commands, the
-PIR Motion Timeout with a new value, and installation through HPM.
+PIR Motion Timeout with a new value, and installing by hand using the steps above.
 
 ## Known issues
 
