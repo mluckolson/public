@@ -3,7 +3,11 @@
 Connects an [Everything Presence Pro](https://github.com/EverythingSmartHome/everything-presence-pro)
 directly to Hubitat using the ESPHome native API. Home Assistant is not required.
 
-Version 1.1
+Version 1.1 (beta)
+
+**This is a beta.** Some features haven't been tested, so see
+[What has been tested](#what-has-been-tested) and try it before relying on it for
+anything important.
 
 ## Before you install
 
