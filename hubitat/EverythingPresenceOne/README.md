@@ -88,13 +88,13 @@ hardware address.
 
 ## What has been tested
 
-Tested by the author on an Everything Presence One connected to Hubitat, where it works. The firmware version and sensor variant tested are not recorded here, so treat other variants, CO2 readings and the manual setting commands as untested.
+Tested by the author on an Everything Presence One with firmware 1.3.1 (ESPHome 2026.12.2) with the SEN0609 mmWave sensor and no CO2 module, connected to Hubitat and to Home Assistant at the same time. Every attribute the driver reports was present and its values matched Home Assistant's.
+
+**Not tested:** CO2 readings, other firmware versions and sensor variants, and the manual setting commands.
 
 ## Known issues
 
-- The log may show ESPHome message-decoding errors or `received unhandled message
-  type` warnings. These were also seen with the Everything Presence Pro driver and
-  did not stop motion reporting there.
+None known yet. Please report any you find.
 
 ## Uninstalling
 
