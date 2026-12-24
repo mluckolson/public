@@ -1,0 +1,29 @@
+{
+  "packageName": "Everything Presence One (ESPHome)",
+  "author": "mluckolson",
+  "version": "1.0",
+  "minimumHEVersion": "2.1.9",
+  "dateReleased": "2026-12-24",
+  "licenseFile": "https://raw.githubusercontent.com/mluckolson/public/main/LICENSE",
+  "documentationLink": "https://github.com/mluckolson/public/blob/main/hubitat/EverythingPresenceOne/README.md",
+  "releaseNotes": "1.0 - First release. Connects an Everything Presence One to Hubitat over the ESPHome native API, without Home Assistant. Installs the ESPHome API library by Jonathan Bradshaw. ESPHome API encryption is not supported.",
+  "bundles": [
+    {
+      "id": "948fa4dc-8209-442b-b590-749f0ae899a0",
+      "name": "espHomeApiHelperLibrary",
+      "namespace": "esphome",
+      "location": "https://raw.githubusercontent.com/bradsjm/hubitat-public/main/ESPHome/ESPHome-API-Library-Bundle.zip",
+      "required": true
+    }
+  ],
+  "drivers": [
+    {
+      "id": "89f75e92-27ac-42c0-aca7-bc6a6d4497c1",
+      "name": "ESPHome Everything Presence One",
+      "namespace": "mluckolson",
+      "location": "https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresenceOne/ESPHome-EverythingPresenceOne.groovy",
+      "required": true,
+      "version": "1.0"
+    }
+  ]
+}

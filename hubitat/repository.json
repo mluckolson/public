@@ -13,6 +13,30 @@
         "Motion Control",
         "LAN"
       ]
+    },
+    {
+      "id": "c466753e-4a0c-4e87-9bcf-0845c57314d8",
+      "name": "Everything Presence One (ESPHome)",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresenceOne/packageManifest.json",
+      "description": "Connects an Everything Presence One directly to Hubitat, without Home Assistant: motion/occupancy, PIR, mmWave, temperature, humidity, light level and CO2. Requires a device without ESPHome API encryption.",
+      "tags": [
+        "Presence & Location",
+        "Motion Control",
+        "LAN"
+      ]
+    },
+    {
+      "id": "67793327-9b9b-4618-8259-ffa5475ee0b2",
+      "name": "Everything Presence Lite (ESPHome)",
+      "category": "Integrations",
+      "location": "https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresenceLite/packageManifest.json",
+      "description": "Connects an Everything Presence Lite directly to Hubitat, without Home Assistant: motion/occupancy, zones, tracked targets, target counts, light level and CO2. Works with every stock sensor variant. Requires a device without ESPHome API encryption.",
+      "tags": [
+        "Presence & Location",
+        "Motion Control",
+        "LAN"
+      ]
     }
   ]
 }
