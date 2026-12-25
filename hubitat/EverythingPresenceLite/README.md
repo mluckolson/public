@@ -103,7 +103,10 @@ One). All were switched to the new drivers and kept reporting.
 Importing the library bundle from its URL worked on that hub, which already had
 the library.
 
-**Not tested with 0.9.2:** updating in place through HPM, a fresh HPM install,
+Updating in place with HPM completed on a development hub with no sensors (Lite
+and One) and on the C-8 above (all three).
+
+**Not tested with 0.9.2:** a fresh HPM install,
 changing the timeout settings, and long-term load.
 
 ### Earlier testing (0.9.1, previously numbered 1.0)
