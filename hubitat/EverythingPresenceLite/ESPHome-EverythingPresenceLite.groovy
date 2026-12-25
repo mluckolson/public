@@ -1,13 +1,14 @@
 /**
  *  ESPHome Everything Presence Lite (Hubitat driver)
  *
- *  Version 1.0
+ *  Version 0.9.2
+ *    0.9.2 - Performance: much lower hub load per message (espHomeApiEverythingPresence library)
+ *    0.9.1 - First public release (published as 1.0)
  *
  *  Connects an Everything Presence Lite to Hubitat over the ESPHome native API.
  *  No Home Assistant required.
  *
- *  Requires the ESPHome Native API Library (namespace esphome, name espHomeApiHelper)
- *  by Jonathan Bradshaw, installed first (Hubitat Package Manager: "ESPHome Native API Library").
+ *  Requires the espHomeApiEverythingPresence library (namespace mluckolson), installed first.
  *
  *  Entity names follow the official firmware:
  *  https://github.com/EverythingSmartHome/everything-presence-lite
@@ -45,6 +46,10 @@
  *  SOFTWARE.
  */
 import groovy.transform.Field
+import java.util.concurrent.ConcurrentHashMap
+
+// SLIM: entity tables live in memory, not in state, so they are not saved on every message
+@Field static final Map ENTITY_CACHE = new ConcurrentHashMap<>()
 
 // ESPHome entity name -> Hubitat attribute (binary sensors; value 'active'/'inactive')
 @Field static final Map BINARY_ENTITIES = [
@@ -161,7 +166,9 @@ void installed() {
 void initialize() {
     // Without the entity list every report is ignored, and the library only fetches it again
     // for a new device or firmware unless asked (it can be missing after switching drivers)
-    if (!state.entities) { state.requireRefresh = true }
+    // the entity list is kept in memory only, so always fetch it on initialize
+    clearCache()
+    state.requireRefresh = true
     // API library opens the socket and reconnects automatically
     openSocket()
     if (logEnable) { runIn(1800, 'logsOff') }
@@ -181,7 +188,7 @@ void uninstalled() {
 }
 
 void logsOff() {
-    espHomeSubscribeLogs(LOG_LEVEL_INFO, false)
+    espHomeSubscribeLogs(0, false)   // 0 = none
     device.updateSetting('logEnable', [value: 'false', type: 'bool'])
     log.info "${device} debug logging disabled"
 }
@@ -189,9 +196,7 @@ void logsOff() {
 void refresh() {
     log.info "${device} refresh"
     state.clear()
-    state.entities = [:]
-    state.keys = [:]
-    state.limits = [:]
+    clearCache()
     state.requireRefresh = true
     espHomeDeviceInfoRequest()
 }
@@ -223,7 +228,7 @@ private boolean sendNumber(final String entityName, final Object value) {
     final Long key = entityKey(entityName)
     if (key == null) { return false }
     final BigDecimal number = value as BigDecimal
-    final Map limits = state.limits?.get(entityName) as Map
+    final Map limits = cache().limits.get(entityName) as Map
     if (limits && (number < (limits.min as BigDecimal) || number > (limits.max as BigDecimal))) {
         log.warn "${entityName} must be between ${limits.min} and ${limits.max}"
         return false
@@ -249,7 +254,7 @@ void setSelect(final String entityName, final String option) {
 
 // Logs every entity name the device reported (use to find exact names for the set* commands)
 void listEntities() {
-    final Map names = state.entities ?: [:]
+    final Map names = cache().entities
     log.info "${device} entities (${names.size()}): ${names.collect { k, v -> "${k} [${v.p}]" }.sort().join(', ')}"
 }
 
@@ -274,25 +279,37 @@ void parse(final Map message) {
 
 private void handleEntity(final Map message) {
     if (message.key == null || !message.name) { return }
-    if (state.entities == null) { state.entities = [:] }
-    if (state.keys == null) { state.keys = [:] }
-    if (state.limits == null) { state.limits = [:] }
+    final Map tables = cache()
 
     final String name = message.name as String
     final Long key = message.key as Long
-    state.entities[name] = [k: key, p: message.platform]
-    state.keys[key.toString()] = name
+    tables.entities[name] = [k: key, p: message.platform]
+    tables.keys[key.toString()] = name
+
+    final boolean used = BINARY_ENTITIES.containsKey(name) || COUNT_ENTITIES.containsKey(name) ||
+        NUMBER_PREFS.containsValue(name) || name == 'Illuminance' || name == 'CO2'
+    if (!used) {
+        Map ignore = (Map) espIgnoreKeys.get(device.id)
+        if (ignore == null) { ignore = new ConcurrentHashMap(); espIgnoreKeys.put(device.id, ignore) }
+        ignore.put(key, true)
+    }
 
     if (message.platform == 'number' && message.minValue != null && message.maxValue != null) {
-        state.limits[name] = [min: message.minValue, max: message.maxValue]
+        tables.limits[name] = [min: message.minValue, max: message.maxValue]
     }
 }
 
 private void handleState(final Map message) {
-    if (message.key == null || state.keys == null) { return }
+    if (message.key == null) { return }
+    final Map tables = cache()
+    if (tables.keys.isEmpty()) {
+        // memory was cleared (code saved) while connected: fetch the list again, once
+        if (!tables.requested) { tables.requested = true; espHomeListEntitiesRequest() }
+        return
+    }
     if (message.hasState == false) { return }
 
-    final String name = state.keys[(message.key as Long).toString()]
+    final String name = tables.keys[(message.key as Long).toString()]
     if (name == null) { return }
 
     // Binary sensors
@@ -350,8 +367,25 @@ private Map enteredNumbers() {
     return values
 }
 
+private Map cache() {
+    Map tables = (Map) ENTITY_CACHE.get(device.id)
+    if (tables == null) {
+        tables = [entities: new ConcurrentHashMap(), keys: new ConcurrentHashMap(), limits: new ConcurrentHashMap()]
+        ENTITY_CACHE.put(device.id, tables)
+    }
+    return tables
+}
+
+private void clearCache() {
+    ENTITY_CACHE.remove(device.id)
+    espIgnoreKeys.remove(device.id)
+    state.remove('entities')
+    state.remove('keys')
+    state.remove('limits')
+}
+
 private Long entityKey(final String entityName) {
-    final Map entity = state.entities?.get(entityName) as Map
+    final Map entity = cache().entities.get(entityName) as Map
     if (entity == null) {
         log.warn "Entity '${entityName}' not found on device (run listEntities, or Refresh if entities are empty)"
         return null
@@ -367,4 +401,4 @@ private void updateAttribute(final String attribute, final Object value, final S
 }
 
 // Must be last: includes the ESPHome API library helper
-#include esphome.espHomeApiHelper
+#include mluckolson.espHomeApiEverythingPresence

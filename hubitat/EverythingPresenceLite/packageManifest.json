@@ -1,18 +1,18 @@
 {
   "packageName": "Everything Presence Lite (ESPHome)",
   "author": "mluckolson",
-  "version": "1.0",
+  "version": "0.9.2",
   "minimumHEVersion": "2.1.9",
-  "dateReleased": "2026-12-24",
+  "dateReleased": "2026-12-25",
   "licenseFile": "https://raw.githubusercontent.com/mluckolson/public/main/LICENSE",
   "documentationLink": "https://github.com/mluckolson/public/blob/main/hubitat/EverythingPresenceLite/README.md",
-  "releaseNotes": "1.0 - First release. Connects an Everything Presence Lite to Hubitat over the ESPHome native API, without Home Assistant. Installs the ESPHome API library by Jonathan Bradshaw. ESPHome API encryption is not supported.",
+  "releaseNotes": "0.9.2 - Much lower hub load. Now uses its own modified copy of the ESPHome API library (installed with the package). After updating, click Initialize on each device. If the hub already blocked a device for excessive hub load, restart the hub first.",
   "bundles": [
     {
-      "id": "948fa4dc-8209-442b-b590-749f0ae899a0",
-      "name": "espHomeApiHelperLibrary",
-      "namespace": "esphome",
-      "location": "https://raw.githubusercontent.com/bradsjm/hubitat-public/main/ESPHome/ESPHome-API-Library-Bundle.zip",
+      "id": "c3642d2e-0b38-4c98-8b42-a0e97a8703fd",
+      "name": "espHomeApiEverythingPresenceLibrary",
+      "namespace": "mluckolson",
+      "location": "https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresenceLibrary/espHomeApiEverythingPresence-bundle.zip",
       "required": true
     }
   ],
@@ -23,7 +23,7 @@
       "namespace": "mluckolson",
       "location": "https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresenceLite/ESPHome-EverythingPresenceLite.groovy",
       "required": true,
-      "version": "1.0"
+      "version": "0.9.2"
     }
   ]
 }

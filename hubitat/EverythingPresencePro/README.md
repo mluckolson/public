@@ -3,7 +3,7 @@
 Connects an [Everything Presence Pro](https://github.com/EverythingSmartHome/everything-presence-pro)
 directly to Hubitat using the ESPHome native API. Home Assistant is not required.
 
-Version 1.1 (beta)
+Version 0.9.2 (beta)
 
 **This is a beta.** Some features haven't been tested, so see
 [What has been tested](#what-has-been-tested) and try it before relying on it for
@@ -18,16 +18,10 @@ anything important.
   whether that is acceptable on your network.
 - You need the device's IP address. Give the device a fixed address (a DHCP
   reservation in your router) so it doesn't change.
-- This driver depends on the ESPHome API library by Jonathan Bradshaw. Hubitat
-  Package Manager (HPM) installs it with this package.
-  [The author's repository](https://github.com/bradsjm/hubitat-public) is marked
-  as legacy and no longer actively maintained, but the author says contributions
-  are still reviewed and accepted, and the library was updated as recently as
-  August 2026.
-- **Already have the library?** You don't need to remove it. HPM installs the
-  library bundle again, from the author's current download, which should replace
-  your copy. If you have edited your copy, back it up first. Other drivers that
-  use the library will then use the installed version.
+- This driver uses `espHomeApiEverythingPresence`, a modified copy of Jonathan Bradshaw's
+  ESPHome API library. Hubitat Package Manager (HPM) installs it with this
+  package. It has only been tested with the Everything Presence drivers here.
+  It installs alongside Bradshaw's library and does not replace it.
 
 ## Install
 
@@ -42,7 +36,7 @@ https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPrese
 ```
 
 **By hand:** first install the
-[ESPHome API library bundle](https://raw.githubusercontent.com/bradsjm/hubitat-public/main/ESPHome/ESPHome-API-Library-Bundle.zip)
+[library bundle](https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresenceLibrary/espHomeApiEverythingPresence-bundle.zip)
 (in Hubitat's **Bundles** page), then add
 [the driver](ESPHome-EverythingPresencePro.groovy) in **Drivers Code**.
 
@@ -92,6 +86,20 @@ hardware address.
 
 ## What has been tested
 
+### 0.9.2
+
+Tested on one Hubitat C-8 running eleven sensors (three Lite, three Pro, five
+One). All were switched to the new drivers and kept reporting.
+
+- Processing time per message was roughly 110-360 ms before and 2-14 ms after.
+- All sensors together used about 1.9 seconds of processing per second before
+  (average since the hub restarted) and about 0.05 after (a 30-second sample).
+
+**Not tested with 0.9.2:** updating in place through HPM, a fresh HPM install,
+changing the timeout settings, and long-term load.
+
+### Earlier testing (0.9.1, previously numbered 1.1)
+
 Tested by the author on two Everything Presence Pro units with firmware 1.3.0
 (ESPHome 2026.11.1), connected to Hubitat and Home Assistant at the same time:
 
@@ -109,21 +117,27 @@ PIR Motion Timeout with a new value, and installing by hand using the steps abov
 
 ## Known issues
 
-- The log occasionally shows an ESPHome message-decoding error. In one case the
-  timeout settings were then sent a second time, with the same values.
-- The log may show `received unhandled message type` warnings. Motion reporting
-  worked while they appeared.
+- After updating from an earlier version, click **Initialize**.
+- If the hub has blocked a device with `generates excessive hub load`, restart the
+  hub, then click **Initialize**.
+- The log may show `received unhandled message type` warnings.
 
 ## Uninstalling
 
-**If you use other ESPHome drivers, take care.** The ESPHome library is shared.
-HPM tries to remove a package's bundles when you uninstall it, which may include
-this library. If another driver stops working afterward, reinstall the library:
-in HPM, install **ESPHome Native API Library**, or add the bundle linked above.
+The Lite, One and Pro packages share the `espHomeApiEverythingPresence` library. HPM
+tries to remove a package's bundles when you uninstall it, so if you keep one of
+the other packages, check the library is still there. If not, add the
+[library bundle](https://raw.githubusercontent.com/mluckolson/public/main/hubitat/EverythingPresenceLibrary/espHomeApiEverythingPresence-bundle.zip) again.
+
+## Version history
+
+- **0.9.2** - much lower hub load.
+- **0.9.1** - first public release, previously numbered 1.1
+  ([driver as released](https://github.com/mluckolson/public/blob/c31fc00bb946afb68d64625dd8b4fbe5bfa9e73f/hubitat/EverythingPresencePro/ESPHome-EverythingPresencePro.groovy)).
 
 ## Credits and license
 
-Built on Jonathan Bradshaw's ESPHome library; the driver's structure is derived
+The library is a modified copy of Jonathan Bradshaw's ESPHome library; the driver's structure is derived
 from Bradshaw's
 [Everything Presence One driver](https://github.com/bradsjm/hubitat-public/blob/main/ESPHome/ESPHome-EverythingPresenceOne.groovy).
 Thank you to Jonathan Bradshaw, and to the contributors who have kept the library
