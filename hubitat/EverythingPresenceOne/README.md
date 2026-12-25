@@ -91,6 +91,9 @@ One). All were switched to the new drivers and kept reporting.
 - All sensors together used about 1.9 seconds of processing per second before
   (average since the hub restarted) and about 0.05 after (a 30-second sample).
 
+Importing the library bundle from its URL worked on that hub, which already had
+the library.
+
 **Not tested with 0.9.2:** updating in place through HPM, a fresh HPM install,
 changing the timeout settings, and long-term load.
 
